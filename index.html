@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>云朵收集馆 · Cloud Collection</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 字体图标 (Font Awesome) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- ===== 顶部导航 ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <i class="fas fa-cloud"></i> 云朵收集馆
+      </a>
+      <nav class="nav">
+        <a href="#gallery" class="nav-link">收集馆</a>
+        <a href="#add" class="nav-link" id="navAddBtn">收录云朵</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== 英雄区 ===== -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="cloud cloud-1"><i class="fas fa-cloud"></i></div>
+      <div class="cloud cloud-2"><i class="fas fa-cloud"></i></div>
+      <div class="cloud cloud-3"><i class="fas fa-cloud"></i></div>
+    </div>
+    <div class="container hero-content">
+      <h1>收集每一朵 <span class="highlight">云</span></h1>
+      <p>天空是永不重复的画布。记录你遇见的每一朵云，<br>按类别收藏、欣赏、分享。</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num" id="totalCount">0</span>
+          <span class="stat-label">已收集</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="categoryCount">0</span>
+          <span class="stat-label">云种类</span>
+        </div>
+      </div>
+      <a href="#gallery" class="btn btn-primary">
+        <i class="fas fa-arrow-down"></i> 浏览收集
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== 分类过滤器 ===== -->
+  <section class="filter-section" id="gallery">
+    <div class="container">
+      <div class="filter-header">
+        <h2>☁️ 云朵收集馆</h2>
+        <p>点击分类筛选，点击照片查看大图</p>
+      </div>
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" data-filter="all">全部</button>
+        <button class="filter-tab" data-filter="cumulus">
+          <i class="fas fa-cloud-sun"></i> 积云
+        </button>
+        <button class="filter-tab" data-filter="stratus">
+          <i class="fas fa-smog"></i> 层云
+        </button>
+        <button class="filter-tab" data-filter="cirrus">
+          <i class="fas fa-feather-alt"></i> 卷云
+        </button>
+        <button class="filter-tab" data-filter="nimbus">
+          <i class="fas fa-cloud-rain"></i> 雨云
+        </button>
+        <button class="filter-tab" data-filter="other">
+          <i class="fas fa-star"></i> 其他
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 照片网格 ===== -->
+  <section class="gallery-section">
+    <div class="container">
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- 由 JS 动态渲染 -->
+      </div>
+      <div class="empty-state" id="emptyState">
+        <i class="fas fa-cloud-sun"></i>
+        <h3>还没有云朵哦</h3>
+        <p>点击上方「收录云朵」开始收集吧！</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 添加云朵浮窗 ===== -->
+  <div class="modal-overlay" id="addModal">
+    <div class="modal">
+      <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+      <h2>📸 收录一朵云</h2>
+      <form id="addForm">
+        <div class="form-group">
+          <label for="photoUrl">照片链接</label>
+          <input type="url" id="photoUrl" placeholder="https://example.com/cloud.jpg">
+        </div>
+        <div class="form-divider"><span>或者</span></div>
+        <div class="form-group">
+          <label for="photoFile" class="file-label">
+            <i class="fas fa-upload"></i> 从本地上传
+          </label>
+          <input type="file" id="photoFile" accept="image/*" hidden>
+        </div>
+        <div class="form-group">
+          <label for="cloudType">云朵类型</label>
+          <select id="cloudType">
+            <option value="cumulus">☀️ 积云 (Cumulus)</option>
+            <option value="stratus">🌫️ 层云 (Stratus)</option>
+            <option value="cirrus">🪶 卷云 (Cirrus)</option>
+            <option value="nimbus">🌧️ 雨云 (Nimbus)</option>
+            <option value="other">✨ 其他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="photoTitle">标题（可选）</label>
+          <input type="text" id="photoTitle" placeholder="例如：夏日午后">
+        </div>
+        <div class="form-group">
+          <label for="photoNote">备注（可选）</label>
+          <textarea id="photoNote" rows="2" placeholder="拍摄时间、地点…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          <i class="fas fa-cloud-upload-alt"></i> 收录
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== 查看大图 Lightbox ===== -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
+    <button class="lightbox-prev" id="lightboxPrev"><i class="fas fa-chevron-left"></i></button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-info" id="lightboxInfo">
+        <h3 id="lightboxTitle"></h3>
+        <span class="lightbox-type" id="lightboxType"></span>
+        <p id="lightboxNote"></p>
+        <button class="btn btn-danger btn-sm" id="deleteBtn">
+          <i class="fas fa-lock"></i> 管理员删除
+        </button>
+      </div>
+    </div>
+    <button class="lightbox-next" id="lightboxNext"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+  <!-- ===== 管理员密码弹窗 ===== -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="modal modal-sm">
+      <button class="modal-close" id="adminModalClose"><i class="fas fa-times"></i></button>
+      <h2>🔑 管理员验证</h2>
+      <p style="color: var(--text-light); margin-bottom: 20px; font-size: 0.9rem;">删除照片需要管理员密码</p>
+      <form id="adminForm">
+        <div class="form-group">
+          <label for="adminPassword">管理员密码</label>
+          <input type="password" id="adminPassword" placeholder="请输入密码" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-danger btn-block">
+          <i class="fas fa-trash"></i> 确认删除
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p>☁️ 云朵收集馆 · 仰望天空，收集美好</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
